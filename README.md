@@ -39,6 +39,7 @@ If balance were public, any code could set it to whatever it wants, even a
 negative number. It would skip the PIN check and the daily limit, and the
 change wouldn't be counted as a transaction. This is why encapsulation is
 important here.
+
 ## AI tools statement
 I used Claude to guide me in the creation of ReadME and gitignore on IntelliJ. Also helped me write the "How to run" in my README.
 
@@ -76,6 +77,8 @@ Wi-Fi: Yes
 Fare for 20 km: GHS 135.0
 ```
 
+
+## In my README
 ### Class hierarchy
     Vehicle
     |-- Trotro
@@ -95,6 +98,44 @@ I tried to override getRegistrationNumber() in Taxi,and I got this error:
 
 I got this error because the method is final in Vehicle.Final means you cannot override it,so Taxi cannot change it.That is why the compiler did not allow it.
 
+# Question 3: Staff Payroll
+### How to run
+    Prerequisites:Java JDK 21 installed
+    javac *.java
+    java PayrollTest
+
+## In my README
+### Compile-time polymorphism
+I did this one with method overloading in `Payroll`. I made two methods with the same name:
+- `calculateBonus(Employee e)`
+- `calculateBonus(Employee e, double percent)`
+
+They have the same name but the second one takes one extra thing. So when I call it with one thing,Java uses the first one, and when I call it with two things, it uses the second one. The compiler decides which one to use.
+
+### Run-time polymorphism
+I did this one with method overriding:
+- `HourlyEmployee` and `CommissionEmployee` override `calculatePay()`.
+- `HourlyEmployee`, `CommissionEmployee` and `Intern` override `getRole()`.
+
+So even though they all have the same method name,each one runs its own version.
+
+### Why each employee prints the correct role
+Payroll keeps a list of 'Employee' but inside the list I put different types like 'HourlyEmployee' and 'Intern'.So when I loop and call 'getRole()', Java does not use the one in 'Employee', it uses the one for the real object inside. That is why each employee prints its own correct role.
+
+### output
+```
+E001 | Ama Mensah | Salaried | GHS 4500.00
+E002 | Kofi Boateng | Hourly | GHS 3500.00
+E003 | Efua Owusu | Commission | GHS 2500.00
+E004 | Yaw Asante | Intern | GHS 1200.00
+Total payroll: GHS 11700.00
+Default bonus: GHS 450.00
+15% bonus: GHS 675.00
+Ama Mensah is on a fixed amount
+Kofi Boateng worked 170 hours
+Efua Owusu sold GHS 10000.00
+Yaw Asante is on a fixed amount
+```
 
 
 
