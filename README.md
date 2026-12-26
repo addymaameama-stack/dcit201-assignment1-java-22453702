@@ -179,7 +179,7 @@ NotificationTest.java:13: error: Notification is abstract; cannot be instantiate
 `Notification` is abstract, so an object cannot be created from it directly. Some of its methods have nobody, so an object must be created from a subclass. I removed the line so the program compiles again.
 
 ### Why Notification is an abstract class
-All notifications share the same fields such as recipient and message, and the same 'send()' method.So I made 'Notification' an abstract class to hold the things they share,and leave the channel details to the subclasses.
+All notifications share the same fields such as recipient and message, and the same 'send()' method. So I made 'Notification' an abstract class to hold the things they share,and leave the channel details to the subclasses.
 
 ### Why Schedulable is an interface
 Not all notifications can be scheduled.So I made 'Schedulable' an interface, so SMS and email add 'schedule()'and push  leave it out. A class can extend only one class, but it can implement more than one interface.
