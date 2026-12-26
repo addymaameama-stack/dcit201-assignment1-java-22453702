@@ -41,7 +41,7 @@ change wouldn't be counted as a transaction. This is why encapsulation is
 important here.
 
 ## AI tools statement
-I used Claude to guide me in the creation of ReadME and gitignore on IntelliJ. Also helped me write the "How to run" in my README.
+I used Claude to guide me in the creation of ReadME and gitignore on IntelliJ. Also helped me on how to write the "How to run" in my README.
 
 
 
