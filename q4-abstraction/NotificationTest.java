@@ -10,7 +10,7 @@ public class NotificationTest {
                 + "Please log in to the student portal, register all your courses and confirm your registration before the deadline.";
 
         service.add(new SmsNotification("0241234567", longMessage));
-        service.add(new EmailNotification("ama@st.ug.edu.gh", "Your exam timetable is now available."));
+        service.add(new EmailNotification("addymaameama@gmail.com", "Your exam timetable is now available."));
         service.add(new PushNotification("tok_abc12345", "Class cancelled today."));
         service.add(new SmsNotification("12345", "Fees are due."));
 
