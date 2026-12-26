@@ -98,29 +98,14 @@ I tried to override getRegistrationNumber() in Taxi,and I got this error:
 
 I got this error because the method is final in Vehicle.Final means you cannot override it,so Taxi cannot change it.That is why the compiler did not allow it.
 
+## AI tools statement
+I used Claude to help me understand why there was a compiler error in overriding the 'getRegistrationNumber() in Taxi'.
+
 # Question 3: Staff Payroll
 ### How to run
     Prerequisites:Java JDK 21 installed
     javac *.java
     java PayrollTest
-
-## In my README
-### Compile-time polymorphism
-I did this one with method overloading in `Payroll`. I made two methods with the same name:
-- `calculateBonus(Employee e)`
-- `calculateBonus(Employee e, double percent)`
-
-They have the same name but the second one takes one extra thing. So when I call it with one thing,Java uses the first one, and when I call it with two things, it uses the second one. The compiler decides which one to use.
-
-### Run-time polymorphism
-I did this one with method overriding:
-- `HourlyEmployee` and `CommissionEmployee` override `calculatePay()`.
-- `HourlyEmployee`, `CommissionEmployee` and `Intern` override `getRole()`.
-
-So even though they all have the same method name,each one runs its own version.
-
-### Why each employee prints the correct role
-Payroll keeps a list of 'Employee' but inside the list I put different types like 'HourlyEmployee' and 'Intern'.So when I loop and call 'getRole()', Java does not use the one in 'Employee', it uses the one for the real object inside. That is why each employee prints its own correct role.
 
 ### output
 ```
@@ -137,5 +122,64 @@ Efua Owusu sold GHS 10000.00
 Yaw Asante is on a fixed amount
 ```
 
+## In my README
+### Compile-time polymorphism
+I did this one with method overloading in 'Payroll'. I made two methods with the same name:
+- 'calculateBonus(Employee e)'
+- 'calculateBonus(Employee e, double percent)'.
+
+They have the same name but the second one takes one extra thing. So when I call it with one thing,Java uses the first one, and when I call it with two things, it uses the second one. The compiler decides which one to use.
+
+### Run-time polymorphism
+I did this one with method overriding:
+- 'HourlyEmployee' and 'CommissionEmployee' override 'calculatePay()'.
+- 'HourlyEmployee', 'CommissionEmployee' and 'Intern' override 'getRole()'.
+
+So even though they all have the same method name,each one runs its own version.
+
+### Why each employee prints the correct role
+Payroll keeps a list of 'Employee', but inside the list I put different types like 'HourlyEmployee' and 'Intern'.So when I loop and call 'getRole()', Java does not use the one in 'Employee', it uses the one for the real object. That is why each employee prints its own correct role.
 
 
+# Question 4: Student Notification Service
+## How to Run
+```
+Prerequisite:Java JDK 21 installed
+javac *.java
+java NotificationTest
+```
+
+## Output
+```
+SMS | 0241234567 | Dear student, this is a remind... | GHS 0.10
+Email | ama@st.ug.edu.gh | Your exam timetable is now ava... | GHS 0.00
+Push | tok_abc12345 | Class cancelled today. | GHS 0.00
+Failed: invalid recipient 12345 for SMS
+Total cost: GHS 0.10
+SMS to 0241234567 scheduled for 2027-01-11 08:00
+Email to addymaameama@gmail.com scheduled for 2027-01-11 08:00
+```
+
+## In my README 
+
+### Creating a Notification object
+I tried this line inside 'main' in 'NotificationTest':
+```java
+Notification n = new Notification("0241234567", "Hello");
+```
+
+Compiler error:
+```
+NotificationTest.java:13: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hello");
+                         ^
+1 error
+```
+
+`Notification` is abstract, so an object cannot be created from it directly. Some of its methods have nobody, so an object must be created from a subclass. I removed the line so the program compiles again.
+
+### Why Notification is an abstract class
+All notifications share the same fields such as recipient and message, and the same 'send()' method.So I made 'Notification' an abstract class to hold the things they share,and leave the channel details to the subclasses.
+
+### Why Schedulable is an interface
+Not all notifications can be scheduled.So I made 'Schedulable' an interface, so SMS and email add 'schedule()'and push  leave it out. A class can extend only one class, but it can implement more than one interface.
